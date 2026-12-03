@@ -1302,3 +1302,10 @@
 {"task_id": "b9492e04449cd3fc8edd", "outcome": 0.0, "resolved_at": "2026-12-02T16:00:10.746237+00:00", "source": "kalshi:KXBRAZILGDP-26DEC02-T1.4", "note": "settled", "schema": "v1"}
 {"task_id": "93a5056edb39673f103e", "outcome": 0.0, "resolved_at": "2026-12-02T16:00:10.819307+00:00", "source": "kalshi:KXBRAZILGDP-26DEC02-T1.5", "note": "settled", "schema": "v1"}
 {"task_id": "cfa96fdba895a8f43461", "outcome": 0.0, "resolved_at": "2026-12-02T16:00:10.890491+00:00", "source": "kalshi:KXBRAZILGDP-26DEC02-T1.6", "note": "settled", "schema": "v1"}
+{"task_id": "459a0e0241a69c8d8ab2", "outcome": 0.0, "resolved_at": "2026-12-03T15:53:36.347808+00:00", "source": "kalshi:KXCHCUTS-26DEC03-T90000", "note": "settled", "schema": "v1"}
+{"task_id": "71e4f67953cbcee40d11", "outcome": 0.0, "resolved_at": "2026-12-03T15:53:36.415373+00:00", "source": "kalshi:KXCHCUTS-26DEC03-T80000", "note": "settled", "schema": "v1"}
+{"task_id": "3b5278ce95ac8fcc0a38", "outcome": 1.0, "resolved_at": "2026-12-03T15:53:36.505009+00:00", "source": "kalshi:KXCHCUTS-26DEC03-T70000", "note": "settled", "schema": "v1"}
+{"task_id": "4d408176792f5e301a42", "outcome": 1.0, "resolved_at": "2026-12-03T15:53:36.569236+00:00", "source": "kalshi:KXCHCUTS-26DEC03-T60000", "note": "settled", "schema": "v1"}
+{"task_id": "839cce322822545b133b", "outcome": 1.0, "resolved_at": "2026-12-03T15:53:36.632880+00:00", "source": "kalshi:KXCHCUTS-26DEC03-T50000", "note": "settled", "schema": "v1"}
+{"task_id": "2d6b97677145b49ee774", "outcome": 1.0, "resolved_at": "2026-12-03T15:53:36.696578+00:00", "source": "kalshi:KXCHCUTS-26DEC03-T40000", "note": "settled", "schema": "v1"}
+{"task_id": "32c5c0953c4bce25394d", "outcome": 1.0, "resolved_at": "2026-12-03T15:53:36.761001+00:00", "source": "kalshi:KXCHCUTS-26DEC03-T30000", "note": "settled", "schema": "v1"}
