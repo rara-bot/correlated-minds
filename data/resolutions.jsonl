@@ -1611,3 +1611,14 @@
 {"task_id": "9bff66ef14b3612919f6", "outcome": 0.0, "resolved_at": "2026-12-04T21:31:20.721021+00:00", "source": "kalshi:KXAAAGASCDTN-26DEC04-MC", "note": "settled", "schema": "v1"}
 {"task_id": "9f2c538c828308bb7bf8", "outcome": 0.0, "resolved_at": "2026-12-04T21:31:20.768443+00:00", "source": "kalshi:KXAAAGASCDTN-26DEC04-LI", "note": "settled", "schema": "v1"}
 {"task_id": "544a7143683292661d31", "outcome": 0.0, "resolved_at": "2026-12-04T21:31:20.811429+00:00", "source": "kalshi:KXAAAGASCDTN-26DEC04-LD", "note": "settled", "schema": "v1"}
+{"task_id": "59b09270ecf35d1c2efd", "outcome": 0.0, "resolved_at": "2026-12-08T02:57:35.856925+00:00", "source": "kalshi:KXAAAGASWNJ-26DEC07-3.8600", "note": "settled", "schema": "v1"}
+{"task_id": "641a461de2cbe9e7cbf1", "outcome": 0.0, "resolved_at": "2026-12-08T02:57:35.949674+00:00", "source": "kalshi:KXAAAGASWNJ-26DEC07-3.8400", "note": "settled", "schema": "v1"}
+{"task_id": "a54747c6e5fd03475983", "outcome": 0.0, "resolved_at": "2026-12-08T02:57:36.051253+00:00", "source": "kalshi:KXAAAGASWNJ-26DEC07-3.8200", "note": "settled", "schema": "v1"}
+{"task_id": "c8644ff73308b5bc19fc", "outcome": 0.0, "resolved_at": "2026-12-08T02:57:36.151303+00:00", "source": "kalshi:KXAAAGASWNJ-26DEC07-3.8000", "note": "settled", "schema": "v1"}
+{"task_id": "a7dd60212de2da726bb6", "outcome": 0.0, "resolved_at": "2026-12-08T02:57:36.228447+00:00", "source": "kalshi:KXAAAGASWNJ-26DEC07-3.7800", "note": "settled", "schema": "v1"}
+{"task_id": "4509b3918cc0de2fcd12", "outcome": 0.0, "resolved_at": "2026-12-08T02:57:36.321484+00:00", "source": "kalshi:KXAAAGASWNJ-26DEC07-3.7600", "note": "settled", "schema": "v1"}
+{"task_id": "95dd7d786e6959e7d824", "outcome": 0.0, "resolved_at": "2026-12-08T02:57:36.403438+00:00", "source": "kalshi:KXAAAGASWNJ-26DEC07-3.7400", "note": "settled", "schema": "v1"}
+{"task_id": "ead40f49bc2cf99a0c34", "outcome": 0.0, "resolved_at": "2026-12-08T02:57:36.503931+00:00", "source": "kalshi:KXAAAGASWNJ-26DEC07-3.7200", "note": "settled", "schema": "v1"}
+{"task_id": "ce7ce7178db227394a12", "outcome": 0.0, "resolved_at": "2026-12-08T02:57:36.598357+00:00", "source": "kalshi:KXAAAGASWNJ-26DEC07-3.7000", "note": "settled", "schema": "v1"}
+{"task_id": "42bd93c4a1396f3b55af", "outcome": 0.0, "resolved_at": "2026-12-08T02:57:36.680870+00:00", "source": "kalshi:KXAAAGASWNJ-26DEC07-3.6800", "note": "settled", "schema": "v1"}
+{"task_id": "2812d04c0c0a4f2c0882", "outcome": 0.0, "resolved_at": "2026-12-08T02:57:36.772968+00:00", "source": "kalshi:KXAAAGASWNJ-26DEC07-3.6600", "note": "settled", "schema": "v1"}
