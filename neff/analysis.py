@@ -84,6 +84,11 @@ def apply_registered_exclusions(panel: Panel) -> Tuple[Panel, Dict[str, object]]
 
     Returns the panel and a report of what the column rule removed, because 5.6
     requires both halves: excluded from the primary panel AND reported separately.
+
+    One registered rule runs before this, in `load_panel`: 3.3's "resolves on or
+    before 11 Dec 2026" (deviation 30). It needs the day each resolution was
+    recorded, which the panel does not carry, so a resolution recorded after the
+    cutoff never reaches a panel at all.
     """
     panel = apply_stale_source_exclusion(panel)      # 11, deviation 3
     panel = apply_filing_deadline_exclusion(panel)   # 11, deviation 16

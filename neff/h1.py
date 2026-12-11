@@ -41,6 +41,7 @@ from .analysis import (
 )
 from .config import DATA_DIR, PRIMARY_ARM, STATE_VARIABLES, TASKS_PATH
 from .panel import Panel, _rows, load_panel
+from .report import kind_of
 from .stats import _moving_block_indices, benjamini_hochberg, n_eff_from_errors
 from .store import JsonlStore
 
@@ -385,17 +386,25 @@ def tercile_contrast(panel: Panel, values: np.ndarray, n_boot: int = N_BOOT,
 def run(blind: bool = True, seed: int = 0, n_boot: int = N_BOOT,
         asked_on_or_before: Optional[str] = None, tasks_path: Path = TASKS_PATH,
         ladders_path: Path = LADDERS_PATH, surprise_path: Path = RELEASE_SURPRISE_PATH,
-        **load_kwargs) -> Dict[str, object]:
+        question_kind: Optional[str] = None, **load_kwargs) -> Dict[str, object]:
     """Load, exclude, (permute), and test H1 exactly as registered.
 
     `asked_on_or_before` restricts the panel to the task-days asked on or before a
     date -- the Week-5 fit uses weeks 1-5 only (deviation 18).
+
+    `question_kind` restricts it to one question type, "event" (Type A) or "filing"
+    (Type B), by `report.kind_of` -- deviation 30's sensitivity. Applied AFTER the
+    registered exclusions, so the sub-panel keeps the primary panel's members and
+    only the question mix changes; every test, cut point and interval is then
+    computed on that type alone, exactly as registered for the pooled panel.
     """
     panel = load_panel(tasks_path=tasks_path, **load_kwargs)
     panel, exclusions = apply_registered_exclusions(panel)
     if asked_on_or_before:
         panel = _rows(panel, [i for i, d in enumerate(panel.asked_on)
                               if d and d <= asked_on_or_before])
+    if question_kind:
+        panel = _rows(panel, [i for i, s in enumerate(panel.state) if kind_of(s) == question_kind])
     if blind and panel.n_tasks:
         panel = _permute_outcomes(panel, seed)
 
@@ -409,6 +418,7 @@ def run(blind: bool = True, seed: int = 0, n_boot: int = N_BOOT,
         "models": list(panel.model_keys),
         "models_excluded": exclusions.get("models_below_coverage_floor", {}),
         "asked_on_or_before": asked_on_or_before,
+        "question_kind": question_kind,
     }
     if panel.n_tasks == 0:
         result["why_not"] = "no resolved task-days"
@@ -507,3 +517,41 @@ def sample_size(panel: Panel) -> Dict[str, object]:
     return {"questions": questions, "settlements": settlements,
             "provisional": (questions < PROVISIONAL_BELOW_QUESTIONS
                             or settlements < PROVISIONAL_BELOW_SETTLEMENTS)}
+
+
+def _legs(result: Dict[str, object]):
+    """(claim falsified, lower headroom in the top VIX tercile) of one `run`; None if untested."""
+    claim = (result.get("h1") or {}).get("claim") or {}
+    stress = (result.get("terciles") or {}).get("stress_vix_level") or {}
+    return (claim.get("falsified"),
+            stress.get("lower_headroom_in_top_tercile") if stress.get("estimable") else None)
+
+
+def question_mix_reading(pooled: Dict[str, object], type_a: Dict[str, object]) -> Dict[str, object]:
+    """Deviation 30's reading of H1 on Type A alone, fixed before the final look.
+
+    The pooled H1 alone decides H1. This decides only what the paper may say about
+    question mix: from 2026-10-22 most filing questions could not settle by the
+    freeze, the stressed days all fall after that, and so Type B is 18% of the top
+    VIX tercile against 39% of the bottom. Type A carries the reading because it
+    was asked every day of the window, stressed days included.
+
+      agrees      the pooled and the Type A run reach the same claim (falsified or
+                  not) AND the same stress-leg finding: "robust to question mix"
+      disagrees   either differs: the pooled result "cannot be separated from the
+                  change in question mix", and both are reported
+      untested    Type A has no task-days or no estimable stress leg: robustness to
+                  question mix "could not be checked"
+
+    Type B alone is reported and read by nothing: most of its settled task-days were
+    asked before November, so its top VIX tercile is thin.
+    """
+    a = _legs(type_a)
+    if not type_a.get("task_days") or a[1] is None:
+        return {"agrees": None, "pooled": _legs(pooled), "type_a": a,
+                "reading": "untested on Type A: robustness to question mix could not be checked"}
+    p = _legs(pooled)
+    agrees = p == a
+    return {"agrees": agrees, "pooled": p, "type_a": a,
+            "reading": ("robust to question mix" if agrees else
+                        "cannot be separated from the change in question mix; report both")}

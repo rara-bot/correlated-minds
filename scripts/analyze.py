@@ -17,6 +17,8 @@ What it runs: the primary estimate with both registered intervals
 logprob re-estimate among them); H1 (`h1`); and H2 to H6 (`h2` to `h6`,
 deviation 20). H3 and H6 are judged on the task-days asked before the first
 retirement, and their primary-panel runs are reported beside them (deviation 27).
+H1 is run again on each question type alone, read by `h1.question_mix_reading`,
+and reported beside the pooled H1, which alone decides it (deviation 30).
 What it does not run is listed in its output, so nobody mistakes a missing analysis
 for a null one.
 """
@@ -60,6 +62,18 @@ def _clean(value):
     return value
 
 
+def _h1_line(part) -> str:
+    """One H1 run in words: the claim, the stress leg, the sample. No estimate."""
+    if part.get("why_not"):
+        return f"untested ({part['why_not']})"
+    claim, legs = (part.get("h1") or {}), h1._legs(part)
+    stress = ("untested" if legs[1] is None else
+              "lower headroom in the top VIX tercile" if legs[1] else
+              "no lower headroom in the top VIX tercile")
+    return (f"{'falsified' if legs[0] else 'not falsified'}; stress leg: {stress}; "
+            f"{part.get('task_days')} task-days" + ("  (provisional)" if claim.get("provisional") else ""))
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--unblind", action="store_true")
@@ -87,6 +101,9 @@ def main(argv=None) -> int:
         "report": report.registered_report(panel, n_boot=args.n_boot,
                                            reliabilities=reliability_report(), derived=derived),
         "h1": h1.run(n_boot=args.n_boot, **common),
+        # Deviation 30: H1 on each question type alone, everything else as registered.
+        "h1_by_question_type": {kind: h1.run(n_boot=args.n_boot, question_kind=kind, **common)
+                                for kind in ("event", "filing")},
         "h2": h2.run(n_boot=args.n_boot, **common),
         "h3": h3.run(n_boot=args.n_boot, **common),
         "h4": h4.run(n_boot=args.n_boot, **common),
@@ -114,6 +131,8 @@ def main(argv=None) -> int:
     before_first = result["before_retirement"][first]
     result["h3_h6_confirmatory"] = {"asked_before": RETIREMENTS[first],
                                     "h3": before_first["h3"], "h6": before_first["h6"]}
+    result["h1_question_mix"] = h1.question_mix_reading(result["h1"],
+                                                        result["h1_by_question_type"]["event"])
     result = _clean(result)
     print(("BLIND -- outcomes permuted; every number below is meaningless by design"
            if blind else "UNBLINDED"))
@@ -121,6 +140,11 @@ def main(argv=None) -> int:
           f"excluded {primary.get('models_excluded')}")
     for warning in primary.get("warnings", []):
         print(f"  ! {warning}")
+    print(f"h1: {_h1_line(result['h1'])}")
+    for kind, label in (("event", "Type A only"), ("filing", "Type B only")):
+        print(f"h1 on {label} (reported, does not decide; deviation 30): "
+              f"{_h1_line(result['h1_by_question_type'][kind])}")
+    print(f"h1 question mix (deviation 30): {result['h1_question_mix']['reading']}")
     confirmatory = result["h3_h6_confirmatory"]
     for key, part in (("h2", result["h2"]), ("h3", confirmatory["h3"]),
                       ("h4", result["h4"]), ("h6", confirmatory["h6"])):

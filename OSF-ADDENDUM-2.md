@@ -1,8 +1,9 @@
 # OSF addendum 2 — ready to post
 
-**Same three steps as Addendum 1, about 15 minutes.** Post it before the data freeze
-(11 Dec); sooner is better, since its value is being public while the outcomes it
-could affect are unknown. Fold in any later deviation first.
+**Same three steps as Addendum 1, about 15 minutes.** Post it before the final look
+(the unblinded run, allowed from 12 Dec), and as soon as you can: its value is being
+public while the outcomes it could affect are unknown. Deviation 30 was folded in on
+11 Dec. Fold in any later deviation first.
 
 | Step | Where | What |
 |---|---|---|
@@ -15,7 +16,7 @@ could affect are unknown. Fold in any later deviation first.
 | Registration | osf.io/x6kqg, registered 2026-08-29 14:44 UTC |
 | Registered SHA-256 | `90a7e7de5980a80bef786e87b938495d7a08e10234032a11c5d67e8ce1c70009` |
 | Addendum 1 | posted 2026-10-03 (Zenodo 10.5281/zenodo.23113579), deviations 1-24 |
-| Recorded at | PREREGISTRATION.md §11, deviations 25-29 |
+| Recorded at | PREREGISTRATION.md §11, deviations 25-30 |
 
 ---
 
@@ -24,13 +25,16 @@ could affect are unknown. Fold in any later deviation first.
 ```
 ADDENDUM 2
 
-Five new dated deviations, logged in PREREGISTRATION.md section 11 before the
+Six new dated deviations, logged in PREREGISTRATION.md section 11 before the
 registered final look (after 11 Dec), notes on deviations 24 and 19, and a
 note naming the release that decides the Week-5 prediction. No
 hypothesis, falsification clause, temperature, task mix, primary outcome or
 multiple-testing correction has changed. Deviation 27 changes which task-days H3
 and H6 are judged on, and is set out in full below. Deviations 28 and 29
-change only how a request that failed is retried.
+change only how a request that failed is retried. Deviation 30 enforces the
+registered rule that a question must resolve by the freeze, discloses that 299
+filing questions cannot, and adds a sensitivity for H1 with its reading fixed in
+advance.
 
 DEVIATION 25 (11 Oct): gemini-3.5-flash is retired from 10 Oct
 - Google deprecated gemini-3.5-flash on 8 Oct and now answers every request for
@@ -142,6 +146,45 @@ DEVIATION 29 (25 Nov): a call no host will take with logprobs is asked without t
   answer, so its place in the panel was not at risk. We chose this from the
   failed rows' error text, OpenRouter's public host list and two test requests,
   without reading any forecast, outcome, estimate or verdict.
+
+DEVIATION 30 (11 Dec): a question resolved after the freeze stays out, and H1 is
+also run on each question type
+- Section 3.3 registers that a question must resolve by 11 Dec or it is left out
+  of the primary analysis, and that a filing question's quarter must be due to be
+  filed by then. The market questions were capped at the freeze; the filing
+  questions never were. From 22 Oct, as companies filed their results for the
+  quarter ending between late September and early November, the filing questions
+  moved on to the next quarter, which ends in late December or January and is
+  filed from late January 2027.
+- 299 of the 959 filing questions in the study's analysis set cannot resolve by the
+  freeze: 7 of the 70 asked in the week of 19 Oct, rising to 62 of 70 in the week of
+  30 Nov. Every market question had settled by the freeze.
+- Section 3.3 already leaves them out, but nothing enforced it: the analysis read
+  any question that had a result, and results keep arriving after the freeze. Now
+  a result recorded after 11 Dec does not count in the primary analysis. Today's
+  panel is unchanged (2,132 task-days before and after). The 299 stay in the
+  record and are scored as the companies file; an analysis that uses them is not
+  the primary analysis and says so.
+- The stressed days all fall after 22 Oct, so the share of filing questions differs
+  across H1's stress leg: 18.9% of the task-days in the top third of the VIX range
+  against 38.6% in the bottom third. H1 pools the two question types. If their
+  error correlation differs, which H5 measures, part of any stress effect could be
+  a change of question mix.
+- So H1 is also run, unchanged, on the market questions alone and on the filing
+  questions alone, with the same seven models. The pooled H1 still decides H1. The
+  reading is fixed now: if the pooled and market-only runs agree on the verdict and
+  on the stress leg, the paper may call the result robust to question mix; if they
+  disagree, the paper reports both and says the two cannot be separated; if the
+  market-only stress leg cannot be estimated, the paper says robustness could not
+  be checked. The filing-only run is reported and decides nothing: its 660
+  task-days come from only 10 distinct questions.
+- H5 meets the same skew from the other side, since most settled filing questions
+  were asked before November. That is disclosed as a limitation; no H5 analysis is
+  added.
+- We found this on the freeze day from the question list and which questions have
+  a result, and chose this handling before the final look, from those and from
+  permuted runs, without reading any forecast, outcome, estimate or verdict of the
+  real record.
 
 A NOTE ON DEVIATION 24
 - After deviation 24 was written, Microsoft's schedule moved Azure's retirement of
