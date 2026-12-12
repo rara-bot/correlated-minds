@@ -30,6 +30,7 @@ from typing import Dict, List, Optional, Sequence, Tuple
 import numpy as np
 
 from .config import (
+    DATA_FREEZE,
     OBS_PATH,
     PRE_REGISTRATION_ARM,
     PRIMARY_ARM,
@@ -153,6 +154,24 @@ class Panel:
         )
 
 
+# PREREGISTRATION.md 3.3: a question "Resolves on or before 11 Dec 2026, or it is
+# excluded from the primary analysis." DEVIATION 30 (2026-12-11) applies it on read.
+# Nothing did before: `load_panel` admitted any task with a resolution, and the
+# daily resolver keeps appending them after the freeze. The filing generator never
+# enforced 3.3's Type B rule either, so 299 filing questions asked from 2026-10-22
+# are about quarters that end after the freeze and are filed from late January
+# 2027. A final analysis run in December could not see them; one re-run after their
+# filings would have read them into the primary panel.
+#
+# The test is the day the record captured the resolution, in UTC. On this record it
+# selects the same tasks as "the event resolved by 11 Dec": every Kalshi question
+# had settled and been recorded by the freeze, and every question still open at it
+# is a filing question whose quarter ends after it, or one deviations 3 and 16
+# already exclude. Per arm: the primary arm's cutoff is the data freeze, and an arm
+# registered later states its own.
+RESOLVED_BY: Dict[str, str] = {PRIMARY_ARM: DATA_FREEZE}
+
+
 def load_panel(
     obs_path=OBS_PATH,
     resolutions_path=RESOLUTIONS_PATH,
@@ -163,6 +182,7 @@ def load_panel(
     min_models_per_task: int = 2,
     include_mock: bool = False,
     arm: Optional[str] = None,
+    resolved_by: Optional[str] = None,
 ) -> Panel:
     """Build a Panel from the stored record.
 
@@ -205,6 +225,14 @@ def load_panel(
             The pilot rows predate the label and so carry none, which is exactly
             why the filter refuses unlabelled rows rather than assuming the best.
             The store is append-only, so they are excluded rather than rewritten.
+
+        resolved_by: the last UTC day a resolution may have been recorded and
+            still count. None (the default) takes the arm's registered cutoff from
+            `RESOLVED_BY`: the data freeze for the primary arm, none for an arm
+            that registers none. A resolution recorded later is read as if it did
+            not exist, so its task is unresolved here (deviation 30). A row whose
+            date cannot be read is kept, as in the row rules below. Pass "" to read
+            every resolution, which no registered analysis does.
     """
     # PRIMARY panel, not everything collected. Secondary arms (e.g. the frontier
     # model) are collected daily but must not enter the primary analysis: H4
@@ -214,10 +242,13 @@ def load_panel(
     want_arm = PRIMARY_ARM if arm is None else arm
     key_index = {k: i for i, k in enumerate(keys)}
 
+    cutoff = RESOLVED_BY.get(want_arm) if resolved_by is None else resolved_by
     resolutions: Dict[str, float] = {}
     for record in JsonlStore(resolutions_path).read():
         task_id = record.get("task_id")
         outcome = record.get("outcome")
+        if cutoff and str(record.get("resolved_at") or "")[:10] > cutoff:
+            continue
         if task_id is not None and isinstance(outcome, (int, float)):
             # First resolution wins; later duplicates never overwrite history.
             resolutions.setdefault(str(task_id), float(outcome))
