@@ -118,9 +118,10 @@ quarter's SEC filing deadline.
 
 ## Status
 
-**Collecting daily since 1 Sep 2026.** The pre-registered out-of-sample
-prediction was published on **2 Oct 2026**. Last questions: **7 Dec 2026**. Data
-freeze: **11 Dec 2026**. Every change to the
+**Collected daily from 1 Sep 2026; the record is unbroken.** The pre-registered
+out-of-sample prediction was published on **2 Oct 2026**. Last questions:
+**7 Dec 2026**; since then the daily job only records settlements. Data freeze:
+**11 Dec 2026**. Next: the registered final analysis, after the freeze. Every change to the
 instrument or the analysis since registration is a dated row in
 PREREGISTRATION.md §11.
 
@@ -134,7 +135,8 @@ PREREGISTRATION.md §11.
 | deepseek's answers, 3 to 13 Nov | ⚠ 23 of 297 lost, 10 of them on 9 Nov, to a fallback host that rejects the request and to replies that arrived empty; from the 16 Nov collection that host is ignored and an empty reply is retried (deviation 28) |
 | deepseek's answers, 24 and 25 Nov | ⚠ all 54 lost: its last host that accepts the `logprobs` request left OpenRouter's list, so no host would take the call (HTTP 404); from the next collection such a call is reissued without `logprobs`, which the logprob sensitivity did not use for that host anyway (deviation 29) |
 | Estimators: N_eff, block and cluster bootstrap, Benjamini-Hochberg | ✅ tested |
-| Registered exclusions (§3.3, §5.6, deviations 3 and 16) | ✅ applied by the analysis |
+| Registered exclusions (§3.3, §5.6, deviations 3, 16 and 30) | ✅ applied by the analysis |
+| Filing questions asked from 22 Oct | ⚠ 299 are about quarters that end after the freeze, because the generator never applied §3.3's filing rule; §3.3 excludes them from the primary analysis, which now ignores any result recorded after 11 Dec, and H1 is also run on each question type alone because the stressed days carry fewer filing questions (deviation 30) |
 | Primary estimate and every quantity "reported always" | ✅ built; run blind with `scripts/analyze.py` |
 | H1 regression and tercile contrasts | ✅ built; run blind (`neff/h1.py`, deviation 17) |
 | Week-5 prediction | ✅ built and registered (deviations 18, 22); published on 2 Oct, after 20:00 UTC; its deciding release, October payrolls, closed on 6 Nov (Addendum 2); verdict after the freeze |
